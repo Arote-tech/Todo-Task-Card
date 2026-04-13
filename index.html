@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang = "eng">
+    <head>
+        <meta charset ="UTF-8">
+        <meta name ="viewport" content = "width=device-width, initial-scale= 1.0">
+        <title>Todo/Task Card</title>
+    <link rel = "stylesheet" href = "style.css">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    </head>
+    <body>
+        <div data-testid="test-todo-card">
+            <header>
+                 <h2 data-testid="test-todo-title">
+                    <i class="fas fa-check-circle"></i>
+                    My Tasks
+                 </h2>
+                    <p id="date"></p>
+            </header>
+           
+
+            <div data-testid="test-todo-input">
+                <input type="text" data-testid="test-todo-description" placeholder="Add a new task"
+                aria-label="Add a new task">
+                <input type="datetime-local" data-testid="test-todo-start-date" placeholder="Add start date" 
+                aria-label="Add a new task">
+                <input type="datetime-local" data-testid="test-todo-end-date" placeholder="Add due date" 
+                aria-label="Add a new task">
+
+                <button type="button" data-testid="test-todo-add-button" aria-label="Add task"><i class = "fas fa-plus"></i></button>
+            </div>
+            
+            <div>
+                <div data-testid="test-todo-priority">
+                    <span data-testid="test-todo-priority-label">Priority:</span>
+                    <span data-testid="test-todo-priority-low-label">Low
+                        <i data-testid="test-todo-priority-low" class="fa-asterisk"></i>
+                    </span>
+                    <span data-testid="test-todo-priority-medium-label">Medium
+                        <i data-testid="test-todo-priority-medium" class="fa-asterisk"></i>
+                    </span>
+                    <span data-testid="test-todo-priority-high-label">High
+                        <i data-testid="test-todo-priority-high" class="fa-asterisk"></i>
+                    </span>
+                </div>
+
+                <div data-testid="test-todo-time">
+                    <!-- <time data-testid="test-todo-due-date" datetime="">""</time>
+                    <time data-testid="test-todo-time-remaining" datetime="">""</time> -->
+                </div>
+
+                <div data-testid="test-todo-tags" class="filters" role="list">
+                    <span data-testid="test-todo-all" class="filter active"   data-filter="all">All</span> 
+                    <span data-testid="test-todo-work" class="filter"   data-filter="work">Work</span> 
+                    <span data-testid="test-todo-personal" class="filter" data-filter="personal">Personal</span> 
+                    <span data-testid="test-todo-urgent" class="filter" data-filter="urgent">Urgent</span>
+                </div>
+                
+                <div data-testid="test-todo-status">
+                    <ul data-testid="test-todo-task-list" role="list">
+                        <!-- <li data-testid="test-todo-task-item" role="listitem"> -->
+                        <!-- <label class="checkbox-container" for="checkbox" aria-label="">
+                        <input data-testid="test-todo-completetoggle" type="checkbox" role="checkbox">
+                        <span class = "checkmark"></span>
+                        </label>
+
+
+                        <button data-testid="test-todo-edit-button" aria-label="Edit">
+                        <i class="fas fa-edit"></i>
+                        </button>
+
+                        <span data-testid="test-todo-task-text">Buy groceries</span>
+                        <button data-testid="test-todo-delete-button" aria-label="Delete">
+                        <i class="fas fa-trash"></i>
+                        </button> -->
+                        <!-- </li> -->
+                       
+                    </ul>
+                    
+
+
+                    <!-- <span data-testid="test-todo-add-pending">Pending</span>
+                    <span data-testid="test-todo-add-inprogress">In Progress</span>
+                    <span data-testid="test-todo-add-completed">Done</span> -->
+                </div>
+
+
+            </div>
+        </div>
+        
+        <script src = "script.js"></script>
+    </body>
+</html>

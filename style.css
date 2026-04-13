@@ -1,0 +1,444 @@
+@import url();
+
+
+:root {
+    --primary-color: #7749f8;
+    --primary-light: #9775fa;
+    --dark: #212529;
+    --countdown: #ff0101;
+    --gray: #868e96;
+    --danger: #fe5252;
+    --success: #48c057;
+    --border: #e9ccef;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    background-color: #cccbff97;
+    font-family: sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: var(--dark);
+    padding: 20px;
+}
+
+
+ [data-testid="test-todo-card"] {
+    background-color: #fff;
+    border-radius: 1rem;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+    justify-content: center;
+    justify-items: center;
+    padding: 2.5rem;
+    overflow: hidden;
+}
+
+
+header {
+    text-align: center;
+    background-color: var(--primary-color);
+    color: white;
+    width: 450px;
+    justify-content: center;
+    padding: 20px 25px;
+    border-radius: 12px 12px 0 0;
+}
+
+header h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    gap: 10px;
+}
+
+[data-testid="test-todo-title"] i {
+    gap: 10px;
+}
+
+header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+[data-testid="test-todo-input"] {
+    width: 450px;
+    display: grid;
+    gap: 1.5px;
+    grid-template-columns: 1fr 100px 100px 50px;
+    overflow: hidden;
+    
+    align-items: center;
+    background-color: var(--light);
+    border-bottom: 1px solid var(--border);
+    padding: 5px 10px;
+    border: 1px solid #dee2e6;
+    font-size: 1rem;
+    transition: all 0.2s;
+    border-radius: 6px;
+}
+
+
+[data-testid="test-todo-input"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(119, 73, 248, 0.2);
+}
+
+[data-testid="test-todo-description"]{
+    padding: 12px 15px;
+    border: 1px solid #dee2e6;
+    font-size: 0.8rem;
+    justify-content: flex-start;
+    width: 200px;
+    transition: all 0.2s;
+    border-radius: 6px;
+}
+
+[data-testid="test-todo-start-date"],
+[data-testid="test-todo-end-date"] {
+    padding: 12px 15px;
+    border: 1px solid #dee2e6;
+    font-size: 0.8rem;
+    width: 100px;
+    justify-content: flex-start;
+    transition: all 0.2s;
+    border-radius: 6px;
+}
+
+[data-testid="test-todo-start-date"]:focus,
+[data-testid="test-todo-description"]:focus,
+[data-testid="test-todo-end-date"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(119, 73, 248, 0.2);
+}
+
+
+[data-testid="test-todo-add-button"] {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 12px;
+    width: 25px;
+    height: 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+
+[data-testid="test-todo-add-button"]:hover {
+    background-color: var(--primary-light);
+}
+
+i {
+    font-size: 24px;
+}
+
+
+[data-testid="test-todo-priority"] {
+    display: flex;
+    gap: 10px;
+    padding: 20px 25px;
+    background-color: var(--light);
+    border-bottom: 1px solid var(--border);
+}
+
+[data-testid="test-todo-priority-label"] {
+    font-size: 14px;
+    color: var(--gray);
+}
+
+[data-testid="test-todo-priority-low-label"],
+[data-testid="test-todo-priority-medium-label"],
+[data-testid="test-todo-priority-high-label"]{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    color: var(--gray);
+}
+
+[data-testid="test-todo-priority-low-label"].active,
+[data-testid="test-todo-priority-medium-label"].active,
+[data-testid="test-todo-priority-high-label"].active {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+[data-testid="test-todo-priority-low-label"]:hover,
+[data-testid="test-todo-priority-high-label"]:hover {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+[data-testid="test-todo-priority-medium-label"]:hover{
+    color: var(--primary-light);
+    font-weight: 500;
+}
+
+
+
+[data-testid="test-todo-priority-low"] {
+    width: 1.2rem;
+    height: 0.9rem;
+    color: var(--danger);
+}
+
+[data-testid="test-todo-priority-medium"] {
+    width: 1.2rem;
+    height: 0.9rem;
+    color: var(--success);
+}
+
+[data-testid="test-todo-priority-high"]{
+    width: 1.2rem;
+    height: 0.9rem;
+    color: yellow;
+}
+
+
+[data-testid="test-todo-time"] {
+    display: flex;
+    gap: 20px;
+    padding: 20px 25px;
+    background-color: var(--light);
+    border-bottom: 1px solid var(--border);
+}
+
+[data-testid="test-todo-due-date"]{
+    padding: 15px 20px;
+    font-size: 14px;
+    background-color: var(--gray);
+    border-bottom: 1px solid var(--border);
+}
+
+[data-testid="test-todo-time-remaining"] {
+    font-size: 14px;
+    color: var(--countdown);
+}
+
+[data-testid="test-todo-tags"] {
+    display: flex;
+    width: 450px;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+    padding: 15px 25px;
+}
+
+
+[data-testid="test-todo-work"],
+[data-testid="test-todo-all"],
+[data-testid="test-todo-personal"],
+[data-testid="test-todo-urgent"] {
+    padding: 5px 3px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--gray);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+
+[data-testid="test-todo-work"]:hover,
+[data-testid="test-todo-all"]:hover,
+[data-testid="test-todo-personal"]:hover,
+[data-testid="test-todo-urgent"]:hover {
+    color: var(--primary-color);
+    transition: all 0.2s;
+}
+
+
+
+.filter:active {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    font-weight: 500;
+}
+
+[data-testid="test-todo-status"] {
+    display: flex;
+    padding: 15px 0;
+    width: 450px;
+    max-height: 300px;
+    overflow-y: none;
+    gap: 10px;
+    align-items: center;
+}
+
+[data-testid="test-todo-add-pending"], 
+[data-testid="test-todo-add-inprogress"], 
+[data-testid="test-todo-add-completed"] {
+    display: flex;
+    align-items: center;
+    width: 450px;
+    font-size: 14px;
+    gap: 5px;
+    padding: 10px 15px;
+    color: var(--gray);
+    border-bottom: 1px solid var(--border);
+}
+
+[data-testid="test-todo-add-pending"]:hover, 
+[data-testid="test-todo-add-inprogress"]:hover, 
+[data-testid="test-todo-add-completed"]:hover {
+    background-color: var(--light);
+    color: var(--border);
+}
+
+
+[data-testid="test-todo-status"]::-webkit-scrollbar {
+    width: 6px;
+}
+
+[data-testid="test-todo-task-list"] {
+    list-style-type: none;
+}
+
+[data-testid="test-todo-task-item"] {
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s;
+    justify-content: space-between;
+}
+
+
+[data-testid="test-todo-task-item"]:hover {
+    background-color: var(--light);
+}
+
+.checkbox-container {
+    margin-right: 15px;
+}
+
+[data-testid="test-todo-completetoggle"] {
+    opacity: 0;
+    position: absolute;
+}
+
+.checkmark {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+
+[data-testid="test-todo-completetoggle"]:checked 
++ .checkmark {
+    background-color: var(--success);
+    border-color: var(--success);
+}
+
+[data-testid="test-todo-completetoggle"]:checked 
++ .checkmark::after{
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+[data-testid="test-todo-task-text"] {
+    font-size: 16px;
+    color: var(--dark);
+    flex-grow: 1;
+}
+
+[data-testid="test-todo-task-item"].Done 
+[data-testid="test-todo-task-text"] {
+    text-decoration: line-through;
+    color: var(--gray);
+}
+
+[data-testid="test-todo-edit-button"]{
+    background: none;
+    cursor: pointer;
+    color: var(--gray);
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    transition: all 0.2s;
+    border: none;
+    margin-left: 10px;
+}
+
+[data-testid="test-todo-delete-button"] {
+    background: none;
+    cursor: pointer;
+    color: var(--border);
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    transition: all 0.2s;
+    border: none;
+    margin-left: 10px;
+}
+
+
+[data-testid="test-todo-task-item"]:hover [data-testid="test-todo-delete-button"], 
+[data-testid="test-todo-task-item"]:hover [data-testid="test-todo-edit-button"] {
+    opacity: 1;
+}
+
+[data-testid="test-todo-edit-button"]:hover {
+    color: var(--primary-color);
+}
+
+[data-testid="test-todo-delete-button"]:hover {
+    color: var(--danger);
+}
+
+.status {
+    font-size: 12px;
+    color: var(--gray);
+    margin-left: 10px;
+}
+
+.time-remaining {
+    font-size: 12px;
+    color: var(--countdown);
+    margin-left: 10px;
+}
+
+.Pending {
+    border-left: 4px solid lightskyblue;
+}
+
+
+.InProgress {
+    border-left: 4px solid green;
+}
+
+.Done {
+    border-left: 4px solid var(--success);
+}
+
+.Pending:hover,.InProgress:hover,.Done:hover {
+    border-left: 4px solid var(--primary-color);
+}
+
+
+
+
+

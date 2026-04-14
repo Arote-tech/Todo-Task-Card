@@ -58,14 +58,17 @@ function addTodo(description) {
         priority: selectedPriority,
         startDate: startDateElement.value,
         dueDate: dueDateElement.value,
-        tags: Array.from(todoTags.querySelectorAll(".filter.active")).map(tag => tag.textContent),
+        tags: Array.from(todoTags.querySelectorAll(".filter.active")).map(tag => tag.textContent.trim()),
         status: "pending", // Start as pending
         completed: false
     };
-    if (newTodo.tags.includes("Work")) {
+    const normalizedTags = newTodo.tags.map(tag => tag.toLowerCase());
+    if (normalizedTags.includes("work")) {
         newTodo.priority = "high";
-    } else if (newTodo.tags.includes("Personal")) {
+    } else if (normalizedTags.includes("personal")) {
         newTodo.priority = "low";
+    } else if (normalizedTags.includes("urgent")) {
+        newTodo.priority = "medium";
     }
     todos.push(newTodo);
     renderTodos();
@@ -84,7 +87,7 @@ function addTodo(description) {
 function renderTodos() {
     todosList.innerHTML = "";
     const filteredTodos = currentFilter === "all" ? todos : todos.filter(todo => todo.tags.includes(currentFilter));    
-    filteredTodos.forEach(todo => {
+    filteredTodos.forEach((todo, index) => {
         const todoItem = document.createElement("li");
         todoItem.className = "test-todo-task-item";
         todoItem.setAttribute('data-testid', 'test-todo-task-item');
@@ -108,7 +111,8 @@ function renderTodos() {
 
         const priorityIndicator = document.createElement('span');
         priorityIndicator.className = 'priority-indicator';
-        priorityIndicator.textContent = getPriorityStars(todo.priority);
+        priorityIndicator.classList.add(getAlternateStarClass(index));
+        priorityIndicator.textContent = '*';
 
         const taskText = document.createElement('span');
         taskText.setAttribute('data-testid', 'test-todo-task-text');
@@ -142,13 +146,21 @@ function renderTodos() {
             todoItem.classList.add('Pending');
         }
 
-        // Due date and time remaining
-        const timeRemaining = document.createElement('span');
-        timeRemaining.className = 'time-remaining';
+        // Due date and days remaining
+        const dueInfo = document.createElement('span');
+        dueInfo.className = 'due-info';
+        dueInfo.setAttribute('data-testid', 'test-todo-due-info');
         if (todo.dueDate) {
-            const remaining = calculateTimeRemaining(todo.dueDate);
             const dueDateString = formatDueDate(todo.dueDate);
-            timeRemaining.textContent = `Due ${dueDateString} • ${remaining}`;
+            let remaining;
+            if (todo.startDate) {
+                remaining = calculateTimeBetween(todo.startDate, todo.dueDate);
+            } else {
+                remaining = calculateTimeRemaining(todo.dueDate);
+            }
+            dueInfo.textContent = `Due ${dueDateString} • ${remaining}`;
+        } else {
+            dueInfo.textContent = 'No due date';
         }
 
         todoItem.appendChild(checkboxLabel);
@@ -156,7 +168,7 @@ function renderTodos() {
         todoItem.appendChild(editBtn);
         todoItem.appendChild(deleteBtn);
         todoItem.appendChild(statusText);
-        todoItem.appendChild(timeRemaining);
+        todoItem.appendChild(dueInfo);
 
         todosList.appendChild(todoItem);    
     });
@@ -198,18 +210,39 @@ function calculateTimeRemaining(dueDate) {
     if (diff < 0) return 'Overdue';
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
     const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
     if (days > 0) return `${days} days ${hours} hours`;
-    return `${hours} hours`;
+    if (hours > 0) return `${hours} hours`;
+    return `${minutes} minutes`;
+}
+
+function calculateTimeBetween(startDate, dueDate) {
+    const start = new Date(startDate);
+    const due = new Date(dueDate);
+    if (!startDate || Number.isNaN(start.getTime())) return 'Start date missing';
+    if (!dueDate || Number.isNaN(due.getTime())) return 'Invalid due date';
+    const diff = due - start;
+    if (diff < 0) return 'Due before start';
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    if (days > 0) return `${days} days ${hours} hours`;
+    if (hours > 0) return `${hours} hours`;
+    return `${minutes} minutes`;
+}
+
+function getAlternateStarClass(index) {
+    const colors = ['priority-color-0', 'priority-color-1', 'priority-color-2'];
+    return colors[index % colors.length];
 }
 
 function getPriorityStars(priority) {
-    if (priority === 'high') return '*** ';
-    if (priority === 'medium') return '** ';
-    return '* ';
+    return '*';
 }
 
 function formatDueDate(dateString) {
     const date = new Date(dateString);
+    if (Number.isNaN(date.getTime())) return 'Invalid due date';
     return date.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 

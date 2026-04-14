@@ -304,12 +304,18 @@ i {
 
 [data-testid="test-todo-task-list"] {
     list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: stretch;
 }
 
 [data-testid="test-todo-task-item"] {
     padding: 12px 15px;
     display: flex;
     align-items: center;
+    width: 100%;
     transition: background-color 0.2s;
     justify-content: space-between;
 }
@@ -365,6 +371,31 @@ i {
     flex-grow: 1;
 }
 
+.task-text-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.priority-indicator {
+    font-weight: 700;
+}
+
+.priority-color-0 {
+    color: var(--danger);
+}
+
+.priority-color-1 {
+    color: var(--success);
+}
+
+.priority-color-2 {
+    color: #f1c40f;
+}
+
+/* priority colors removed: using star count instead */
+
 [data-testid="test-todo-task-item"].Done 
 [data-testid="test-todo-task-text"] {
     text-decoration: line-through;
@@ -375,24 +406,35 @@ i {
     background: none;
     cursor: pointer;
     color: var(--gray);
-    width: 20px;
-    height: 20px;
+    width: 10px;
+    height: 10px;
     opacity: 0;
     transition: all 0.2s;
     border: none;
     margin-left: 10px;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1;
 }
 
 [data-testid="test-todo-delete-button"] {
     background: none;
     cursor: pointer;
     color: var(--border);
-    width: 20px;
-    height: 20px;
+    width: 10px;
+    height: 10px;
     opacity: 0;
     transition: all 0.2s;
     border: none;
     margin-left: 10px;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1;
+}
+
+[data-testid="test-todo-edit-button"] i,
+[data-testid="test-todo-delete-button"] i {
+    font-size: 12px;
 }
 
 
@@ -413,12 +455,21 @@ i {
     font-size: 12px;
     color: var(--gray);
     margin-left: 10px;
+    white-space: nowrap;
 }
 
 .time-remaining {
     font-size: 12px;
     color: var(--countdown);
     margin-left: 10px;
+    white-space: nowrap;
+}
+
+.due-info {
+    font-size: 12px;
+    color: var(--countdown);
+    margin-left: 10px;
+    white-space: nowrap;
 }
 
 .Pending {

@@ -10,7 +10,7 @@
 
     </head>
     <body>
-        <div data-testid="test-todo-card">
+        <article data-testid="test-todo-card">
             <header>
                  <h2 data-testid="test-todo-title">
                     <i class="fas fa-check-circle"></i>
@@ -34,15 +34,20 @@
             <div>
                 <div data-testid="test-todo-priority">
                     <span data-testid="test-todo-priority-label">Priority:</span>
-                    <span data-testid="test-todo-priority-low-label">Low
+                    <span data-testid="test-todo-priority-low-label">Personal
                         <i data-testid="test-todo-priority-low" class="fa-asterisk"></i>
                     </span>
-                    <span data-testid="test-todo-priority-medium-label">Medium
+                    <span data-testid="test-todo-priority-medium-label">Urgent
                         <i data-testid="test-todo-priority-medium" class="fa-asterisk"></i>
                     </span>
-                    <span data-testid="test-todo-priority-high-label">High
+                    <span data-testid="test-todo-priority-high-label">Work
                         <i data-testid="test-todo-priority-high" class="fa-asterisk"></i>
                     </span>
+                </div>
+                <div data-testid="test-todo-priority-indicator">
+                    <!-- <i data-testid="test-todo-priority-indicator-low" class="fa-asterisk"></i>
+                    <i data-testid="test-todo-priority-indicator-medium" class="fa-asterisk"></i>
+                    <i data-testid="test-todo-priority-indicator-high" class="fa-asterisk"></i> -->
                 </div>
 
                 <div data-testid="test-todo-time">
@@ -57,7 +62,7 @@
                     <span data-testid="test-todo-urgent" class="filter" data-filter="urgent">Urgent</span>
                 </div>
                 
-                <div data-testid="test-todo-status">
+                <div data-testid="test-todo-status-control" class="status-control">
                     <ul data-testid="test-todo-task-list" role="list">
                         <!-- <li data-testid="test-todo-task-item" role="listitem"> -->
                         <!-- <label class="checkbox-container" for="checkbox" aria-label="">
@@ -78,16 +83,60 @@
                        
                     </ul>
                     
-
-
-                    <!-- <span data-testid="test-todo-add-pending">Pending</span>
-                    <span data-testid="test-todo-add-inprogress">In Progress</span>
-                    <span data-testid="test-todo-add-completed">Done</span> -->
+                    <!-- <select name="status" id="status" data-testid="test-todo-status-select" 
+                    aria-label="Select task status">
+                        <option value="pending">Pending</option>
+                        <option value="inprogress">In Progress</option>
+                        <option value="completed">Done</option>
+                    </select> -->
+                </div>
+                <div data-testid="test-todo-expand-toggle">
+                    <button data-testid="test-todo-expand-button" aria-label="Expand details"
+                    aria-expanded="false" aria-controls="test-todo-collapsible-section">
+                    <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div data-testid="test-todo-collapsible-section">
+                    <!-- <p data-testid="test-todo-task-details">Task details go here...</p> -->
+                </div>
+                <div data-testid="test-todo-overdue-indicator">
+                    <!-- <span data-testid="test-todo-overdue-label">Overdue</span> -->
                 </div>
 
+            </div>
+
+            <div data-testid="test-todo-edit-form" class="edit-form" style="display: none;">
+                <input type="text" data-testid="test-todo-edit-title-input" 
+                placeholder="Edit task title" aria-label="Edit task title" 
+                label for="test-todo-edit-title-input">
+
+                <input type="text" data-testid="test-todo-edit-description-input" 
+                placeholder="Edit task description" aria-label="Edit task description" 
+                label for="test-todo-edit-description-input">
+
+                <select data-testid="test-todo-edit-priority-select" 
+                placeholder="Edit priority" aria-label="Edit priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <input type="datetime-local" data-testid="test-todo-edit-due-date-input" 
+                placeholder="Edit due date" aria-label="Edit due date" label for 
+                ="test-todo-edit-due-date-input">
+
+                <button type="button" data-testid="test-todo-save-button" 
+                aria-label="Save changes">
+                <i class="fas fa-save"></i>
+                </button>
+
+                <button type="button" data-testid="test-todo-cancel-button" 
+                aria-label="Cancel edit">
+                <i class="fas fa-times"></i>
+                </button>
 
             </div>
-        </div>
+        </article>
         
         <script src = "script.js"></script>
     </body>
